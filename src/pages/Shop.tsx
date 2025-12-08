@@ -4,8 +4,9 @@ import { SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { QuickViewModal } from "@/components/ui/QuickViewModal";
 import { Checkbox } from "@/components/ui/checkbox";
-import { products } from "@/data/products";
+import { products, Product } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 const categoryFilters = ["All", "Clothing", "Accessories", "Home", "Footwear"];
@@ -39,6 +40,7 @@ const Shop = () => {
   const [sortBy, setSortBy] = useState("newest");
   const [showFilters, setShowFilters] = useState(false);
   const [showSort, setShowSort] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const filteredProducts = useMemo(() => {
     let filtered = [...products];
@@ -311,7 +313,10 @@ const Shop = () => {
                       className="animate-fade-in-up"
                       style={{ animationDelay: `${index * 50}ms` }}
                     >
-                      <ProductCard {...product} />
+                      <ProductCard
+                        {...product}
+                        onQuickView={() => setQuickViewProduct(product)}
+                      />
                     </div>
                   ))}
                 </div>
@@ -329,6 +334,13 @@ const Shop = () => {
           </div>
         </div>
       </section>
+
+      {/* Quick View Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={!!quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </Layout>
   );
 };

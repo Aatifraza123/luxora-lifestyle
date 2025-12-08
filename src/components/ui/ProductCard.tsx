@@ -14,6 +14,7 @@ interface ProductCardProps {
   category: string;
   isNew?: boolean;
   isSale?: boolean;
+  onQuickView?: () => void;
 }
 
 export function ProductCard({
@@ -26,6 +27,7 @@ export function ProductCard({
   category,
   isNew,
   isSale,
+  onQuickView,
 }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -88,6 +90,7 @@ export function ProductCard({
             className="bg-background/90 backdrop-blur-sm hover:bg-gold hover:text-primary-foreground h-9 w-9"
             onClick={(e) => {
               e.preventDefault();
+              onQuickView?.();
             }}
           >
             <Eye className="h-4 w-4" />
