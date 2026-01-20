@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Instagram, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -272,8 +273,8 @@ const Contact = () => {
             Find answers to common questions about shipping, returns, sizing,
             and more.
           </p>
-          <Button variant="goldOutline" size="lg">
-            View All FAQs
+          <Button variant="goldOutline" size="lg" asChild>
+            <Link to="/faq">View All FAQs</Link>
           </Button>
         </div>
       </section>

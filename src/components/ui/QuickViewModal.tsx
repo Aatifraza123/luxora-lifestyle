@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/data/products";
+import { useCart } from "@/contexts/CartContext";
 import { cn } from "@/lib/utils";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
@@ -23,6 +24,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const { addToCart } = useCart();
 
   if (!product) return null;
 
@@ -120,11 +122,11 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
               </h2>
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xl font-medium text-foreground">
-                  ${product.price.toFixed(2)}
+                  ₹{product.price.toLocaleString('en-IN')}
                 </span>
                 {product.originalPrice && (
                   <span className="text-muted-foreground line-through">
-                    ${product.originalPrice.toFixed(2)}
+                    ₹{product.originalPrice.toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
@@ -204,7 +206,16 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             {/* Actions */}
             <div className="space-y-3 pt-4 border-t border-border">
               <div className="flex gap-3">
-                <Button variant="gold" className="flex-1 gap-2">
+                <Button
+                  variant="gold"
+                  className="flex-1 gap-2"
+                  onClick={() => {
+                    if (product) {
+                      addToCart(product, quantity, selectedColor || undefined, selectedSize || undefined);
+                    }
+                  }}
+                  disabled={!selectedColor || (product.sizes.length > 1 && !selectedSize)}
+                >
                   <ShoppingBag className="h-4 w-4" />
                   Add to Cart
                 </Button>
@@ -223,7 +234,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                 </Button>
               </div>
               <Button variant="goldOutline" className="w-full" asChild>
-                <Link to={`/product/${product.id}`} onClick={handleClose}>
+                <Link to={`/product/${product.id || product._id}`} onClick={handleClose}>
                   View Full Details
                 </Link>
               </Button>
